@@ -1,0 +1,32 @@
+name: TheLastAlibi
+options:
+  deploymentTarget:
+    tvOS: "17.0"
+settings:
+  base:
+
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+    PRODUCT_BUNDLE_IDENTIFIER: se.brattoo.TheLastAlibi
+    TARGETED_DEVICE_FAMILY: "3"
+    GENERATE_INFOPLIST_FILE: YES
+    INFOPLIST_KEY_CFBundleDisplayName: The Last Alibi
+    INFOPLIST_KEY_NSLocalNetworkUsageDescription: Nearby detectives connect to the game on this Apple TV.
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  TheLastAlibi:
+    type: application
+    platform: tvOS
+    sources:
+      - path: Sources
+      - path: GameData
+        type: folder
+        buildPhase: resources
+schemes:
+  TheLastAlibi:
+    build:
+      targets:
+        TheLastAlibi: all
+    run:
+      config: Debug

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Alibi · TV</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+<style>
+body{--pad:4vw}
+header{padding:4vh var(--pad) 0}
+#stage,#rooms{pointer-events:none}
+.marker{pointer-events:none}
+#invite,#verdict{position:absolute;inset:19vh 30vw 10vh var(--pad);background:#050a0edb;display:flex;align-items:center;gap:3vw;padding:3vw;border:1px solid var(--edge)}
+#invite>div{flex:1}
+#qr{width:min(27vw,50vh);aspect-ratio:1;flex-shrink:0}
+#qr svg{display:block;width:100%;height:100%;shape-rendering:crispEdges}
+h1{font-size:4vw}p{font-size:2vw;line-height:1.28}
+#list{position:absolute;right:var(--pad);top:19vh;width:23vw;padding:2vw;background:#050a0ee6;border:1px solid var(--edge)}
+#list .person{font-size:1.5vw;gap:.45vw;justify-content:start;padding:1.65vh 0}
+#list small,.eyebrow{font-size:1.04vw}#list .person small{margin-left:auto;white-space:nowrap;font-size:1vw}
+.play #list{top:14vh;right:2vw;width:17vw;padding:1vw}
+.play #list .person{font-size:1.12vw}
+#list strong{overflow-wrap:anywhere}
+#list:not(:has(.person:nth-of-type(5))) .detective{width:11vh;height:11vh}
+#list .detective{width:8vh;height:8vh;border:2px solid #dcd0b6;flex:none}
+#list:has(.detective) .person{padding:.45vh 0}
+#verdict{display:block;text-align:center;padding-top:12vh}
+#event{position:absolute;bottom:6vh;left:8vw;right:8vw;text-align:center;font:italic 2.2vw var(--serif);text-shadow:0 2px 6px black}
+body:not(.play) :is(#stage,#rooms){visibility:hidden}
+nav .secondary,#list .primary{font-size:1vw;margin:0;padding:1.2vw}
+#list .primary{margin-top:2vh}
+#connection{position:absolute;bottom:2vh;text-align:center;width:100%;color:#eec895}
+#turn{position:absolute;top:14vh;left:var(--pad);background:#090d11e8;color:var(--gold);font:2vw var(--serif);padding:.7vw 1.1vw}
+#list .current{position:relative;color:var(--gold);background:#c2955038;outline:2px solid var(--gold);outline-offset:1px}
+#list .current::before{content:"▶";position:absolute;right:calc(100% + .6vw);font-size:1.55vw;color:var(--gold);text-shadow:0 1px 5px #000}
+#interview{position:absolute;inset:23vh 23vw 16vh 5vw;background:#080b0ef5;display:flex;align-items:center;gap:4vw;padding:4vw;border:1px solid var(--edge)}
+#interview .photo{width:min(24vw,40vh);flex:none;border:8px solid #ecdfc8;transform:rotate(-3deg)}
+#interview p{font:italic 2vw var(--serif);margin-bottom:2vw}
+#interview small{font-size:1.04vw}
+</style></head>
+<body>
+<div class="opening"><img src="art/title.png" alt="The Last Alibi · Hotel Meridian · 1938"></div><div id="sky"><video muted autoplay playsinline loop disablepictureinpicture aria-hidden="true"><source media="(prefers-reduced-motion: no-preference)" src="art/city.mp4" type="video/mp4"></video></div><div id="stage"></div><div id="fade"></div><div id="rooms"></div>
+<header><div id="title"><img src="icon.svg" alt=""><span>The Last Alibi<small>Hotel Meridian · 1938</small></span></div>
+<nav><button class="secondary" id="sound">Enable sound</button><button class="secondary" id="expand">Full screen</button></nav></header>
+<main id="invite"><div id="qr"></div><div><div class="eyebrow" id="code">Hotel Meridian</div><h1>Scan to join</h1><p>Connect to the same Wi-Fi and scan with your phone camera. Choose your detective name.</p><br><small>2–6 players ◆ No app required</small></div></main>
+<aside class="incident" id="chance" hidden></aside><div id="turn" hidden></div><div id="list"></div><div id="interview" hidden></div><div id="verdict" hidden></div><div id="event"></div><div id="connection"></div>
+<script type="module" src="tv.js"></script></body></html>

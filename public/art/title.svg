@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="660" viewBox="0 0 1600 660">
+ <title>The Last Alibi · Hotel Meridian · 1938</title>
+ <defs>
+   <linearGradient id="ivory" x2="0" y2="1">
+     <stop stop-color="#fff8e4"/><stop offset=".61" stop-color="#ffefd1"/><stop offset="1" stop-color="#ceae78"/>
+   </linearGradient>
+   <linearGradient id="brass">
+     <stop stop-color="#8c693d" stop-opacity="0"/><stop offset=".46" stop-color="#eecb88"/><stop offset=".54" stop-color="#eecb88"/><stop offset="1" stop-color="#8c693d" stop-opacity="0"/>
+   </linearGradient>
+ </defs>
+ <g fill="none" stroke="#e9bf76" stroke-linejoin="round" stroke-width="1.55" transform="translate(720 25) scale(2.5)">
+   <path d="M32 1v65M28 61V14l4-7 4 7v47M23 56V21l5-4m8 0 5 4v35M18 53V28l5-3m18 0 5 3v25M5 33l9 5v15l18 13 18-13V38l9-5M2 41l12 7m36 0 12-7M6 51l26 19 26-19"/>
+   <path d="M24 45l8-8 8 8-8 9Z" fill="#e9bf76"/>
+ </g>
+ <path d="M166 263H677M923 263H1434M259 254H671M929 254H1341M155 536H1445M248 545H1352" stroke="url(#brass)" stroke-width="2.5"/>
+ <path d="M663 259l12-11 12 11-12 11zM913 259l12-11 12 11-12 11zM784 541l16-15 16 15-16 15z" fill="#e9bf76"/>
+ <g text-anchor="middle" fill="#e8c585">
+   <text x="809" y="280" font-family="Baskerville,serif" font-size="61" letter-spacing="18">THE</text>
+   <text x="810" y="476" font-family="Baskerville,serif" font-size="207" letter-spacing="20" fill="url(#ivory)">LAST ALIBI</text>
+   <text x="806" y="622" font-family="Gill Sans,sans-serif" font-size="34" letter-spacing="12">HOTEL MERIDIAN  ◆  1938</text>
+ </g>
+</svg>

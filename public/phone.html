@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090e12"><title>The Last Alibi · Detective</title>
+<link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css">
+<style>
+body{overflow:auto;background:linear-gradient(#05090ee0,#060a0fec),url(/art/city.png) center/cover fixed;min-height:100dvh;color:#f6e8cd}
+main{width:min(100%,540px);margin:auto;padding:max(20px,env(safe-area-inset-top)) 19px calc(88px + env(safe-area-inset-bottom))}
+.brand{display:flex;align-items:center;gap:12px;padding-bottom:19px;border-bottom:1px solid #bc9a6055}
+.brand img{width:37px}.brand strong{font:23px var(--serif);letter-spacing:.065em;text-transform:uppercase}
+.brand small{margin-top:5px;font-size:10px}
+#connection{font-size:12px;color:#ffcb98;min-height:20px;margin-top:8px}
+h1{font-size:32px}.leadname{font:26px var(--serif);overflow-wrap:anywhere}
+#main small{font-size:11px}
+section.pickgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 22px}
+.pickgrid button{font:16px var(--serif);background:#121b21db;min-height:68px;position:relative;border:1px solid #967546aa}
+.pickgrid button span{display:block;padding:8px 3px}
+.pickgrid button.seen{border-color:#6f9882;color:#afe3cb}
+.seen:after{content:'✓';position:absolute;right:0;top:0;background:#11201e;padding:0 3px;color:#a6e5c4}
+.pickgrid .photo{width:100%;aspect-ratio:1.24;background-size:300% 248%}
+#actions{position:fixed;left:0;right:0;bottom:0;background:#070c11f9;display:flex;gap:12px;padding:12px 18px max(16px,env(safe-area-inset-bottom));border-top:1px solid #78603d}
+#actions button{margin:0;flex:1}
+#actions>div{max-width:510px;margin:auto;width:100%}
+#joinPanel{margin:2vh auto 0;max-width:380px}
+.studio{margin-top:19px;display:flex;align-items:center;gap:18px;border-block:1px solid #bc9a6055;padding:16px 3px;background:#a8875010}
+.studio input[hidden]{display:none}
+.print{background:#12171c;flex:none;width:100px;height:100px;display:grid;place-items:center;box-shadow:0 6px 12px #0009;transform:rotate(-3deg);border:4px solid #dcd0b6}
+.print img{display:block;width:100%;height:100%;object-fit:cover}
+.print img.crest{width:54px;height:54px;opacity:.65}
+.studio small{color:var(--gold);line-height:1.5}
+.studio button{display:block;text-align:left;min-height:42px;font:19px var(--serif)}
+.studio button+button,.studio #selectPhoto{font:15px var(--sans);color:#d2c7af;text-decoration:underline;text-underline-offset:4px}
+.studioNote{font-size:14px;line-height:1.45;color:#d4cbba}
+.studioNote:not(:empty){padding-top:12px}
+.studio button.print,.developing .print{width:clamp(110px,37vw,154px);height:auto;aspect-ratio:1}
+.studio button.print{cursor:zoom-in}
+.developing{position:relative;padding-block:20px;gap:22px;border-color:#bc9a6090}
+.developing .print{filter:grayscale(1);position:relative;overflow:hidden}
+.developing .print img{opacity:.62}
+.developing .print:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,#fff5 49%,#fff 50%,transparent 51%);animation:expose 2.8s ease-in-out infinite alternate}
+.process strong{display:block;font:clamp(21px,6.2vw,26px)/1.1 var(--serif);margin:9px 0 15px}
+.elapsed{display:flex;align-items:center;gap:10px;font-size:17px;font-variant-numeric:tabular-nums;color:var(--gold)}
+.elapsed i{width:20px;height:20px;border:2px solid #d5b37345;border-top-color:var(--gold);border-right-color:var(--gold);border-radius:50%;animation:develop 1s linear infinite}
+.developing:after{content:"";position:absolute;bottom:-2px;left:0;width:100%;height:4px;background:linear-gradient(90deg,transparent 30%,#eac58c 50%,transparent 70%) 100% 0/300% 100%;animation:filmLight 2.5s linear infinite}
+@keyframes expose{from{transform:translateY(-55%)}to{transform:translateY(55%)}}
+@keyframes develop{to{transform:rotate(360deg)}}
+@keyframes filmLight{to{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){
+ .developing .print:after,.developing:after{display:none}
+ .elapsed i{animation:none}
+}
+.person .detective{width:clamp(76px,22vw,100px);aspect-ratio:1;flex:none;border:3px solid #dcd0b6;cursor:zoom-in;box-shadow:0 4px 12px #0007}
+.person .detective.mine{width:clamp(98px,30vw,138px);transform:rotate(-2deg)}
+.detective img,.bigPortrait{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.bigPortrait{border:6px solid #dcd0b6;box-shadow:0 8px 22px #0009}
+.identity{min-width:0;flex:1}
+.identity small{display:block;margin-top:8px;color:var(--gold)}
+.person:has(.detective){padding-block:14px;gap:16px}
+.person:has(.detective) strong{font:22px var(--serif)}
+.person small{margin-left:auto;white-space:nowrap}
+button,input,select{touch-action:manipulation}
+.person{overflow-wrap:anywhere}
+#alert{color:#ffb394;font:16px var(--sans);margin-top:14px}
+#dialog{width:min(94vw,540px)}
+#dialog .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cell{min-height:45px}
+.turn{margin:12px 0 16px;padding:13px 15px;border-left:2px solid #93846a;background:#ede2cc0b;color:#d4cbba;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.turn.mine,#bookturn{color:#f3d9a6;background:#c8923821;border-color:#dbb369}
+#bookturn{padding:8px;margin-bottom:8px}
+#actions button{padding-inline:6px;letter-spacing:.08em;font-size:11px}
+.incident{margin:0 0 16px}
+.pickgrid em{display:block;color:#ffdd9b;font:13px/1.2 var(--serif);padding:0 3px 6px}
+#history{max-height:28dvh;overflow-y:auto}
+#history .note{margin-top:8px}
+@media(max-width:375px){.brand strong{font-size:19px}.cell{font-size:12px}.pickgrid button{font-size:14px}}
+</style></head>
+<body><main>
+<div class="brand"><img src="/icon.svg" alt=""><div><strong>The Last Alibi</strong><small id="meta">Hotel Meridian · 1938</small></div></div>
+<div id="connection" role="status">Connecting to the TV…</div>
+<div id="main"></div><p id="alert" role="alert"></p>
+</main><div id="actions" hidden><div class="row"><button class="secondary" data-op="book">Casebook</button><button class="secondary" data-op="wall">Wall</button><button class="primary red" data-op="accuse">Accuse</button></div></div>
+<dialog id="dialog" aria-labelledby="heading"></dialog>
+<script type="module" src="/phone.js"></script></body></html>
