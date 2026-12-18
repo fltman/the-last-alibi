@@ -2,7 +2,7 @@
 
 An original deduction game for one to six detectives in the Hotel Meridian, 1938.
 
-![The Last Alibi](public/art/title.png)
+![The Last Alibi · Hotel Meridian, 1938](docs/meridian.jpg)
 
 ## Build from source
 
