@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0946FCEF04014C1E6DEEC4AA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13BA5DC3C4898970E886F748 /* Assets.xcassets */; };
 		43BD39D537EB00D6D5DFC93B /* Hotel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 892A0972001C4414BAE3D721 /* Hotel.swift */; };
 		9FF6D96CA3ECE60460F18BC3 /* Server.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5B7B840F3564907C62C518D /* Server.swift */; };
 		D96C349011D9E26B436B1D12 /* GameData in Resources */ = {isa = PBXBuildFile; fileRef = 2F04B539A4CE63E474016566 /* GameData */; };
@@ -15,6 +16,7 @@
 
 /* Begin PBXFileReference section */
 		102D642FFA1597F5C65A1B4A /* TheLastAlibi.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TheLastAlibi.swift; sourceTree = "<group>"; };
+		13BA5DC3C4898970E886F748 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		2F04B539A4CE63E474016566 /* GameData */ = {isa = PBXFileReference; lastKnownFileType = folder; path = GameData; sourceTree = SOURCE_ROOT; };
 		892A0972001C4414BAE3D721 /* Hotel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Hotel.swift; sourceTree = "<group>"; };
 		9655BB32BFE659BDC3CBA59C /* TheLastAlibi.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TheLastAlibi.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -43,6 +45,7 @@
 		E652DF46932D5E203E9CEA6C = {
 			isa = PBXGroup;
 			children = (
+				13BA5DC3C4898970E886F748 /* Assets.xcassets */,
 				2F04B539A4CE63E474016566 /* GameData */,
 				965BC63E1293C8DFA4D7F9B6 /* Sources */,
 				6CA21441B27B1F23322C0FF6 /* Products */,
@@ -80,7 +83,7 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					573DAFB2A7DF2D55955988F0 = {
-
+						DevelopmentTeam = V783A2L763;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -109,6 +112,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0946FCEF04014C1E6DEEC4AA /* Assets.xcassets in Resources */,
 				D96C349011D9E26B436B1D12 /* GameData in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -164,9 +168,9 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-
+				DEVELOPMENT_TEAM = V783A2L763;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -198,7 +202,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
-				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -212,7 +216,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
-				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -257,9 +261,9 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-
+				DEVELOPMENT_TEAM = V783A2L763;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;

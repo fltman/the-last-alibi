@@ -12,7 +12,7 @@ Create a landscape wide 16:9 cinematic matte painting background for a noir game
 
 ## public/art/city.mp4
 
-The Google Flow project animates the original city painting. The initial eight seconds and two four-second continuations keep the camera fixed while rain, fog and searchlights move. The game uses a 42-second silent H.264 loop at 1280 × 720 and 24 fps. A feathered region retains the original lower rooftops through the moving mist. A two-second dissolve joins the end to the beginning before interpolation to one-third speed. The grade keeps a trace of colour in the windows.
+The [Google Flow project](https://flow.google.com/project/f4b54376-2015-48fa-a20b-c228862edd51) animates the original city painting. The initial eight seconds and two four-second continuations keep the camera fixed while rain, fog and searchlights move. The game uses a 42-second silent H.264 loop at 1280 × 720 and 24 fps. A feathered region retains the original lower rooftops through the moving mist. A two-second dissolve joins the end to the beginning before interpolation to one-third speed. The grade keeps a trace of colour in the windows.
 
 The TV and desktop use the still painting when reduced motion is enabled. Phones only load the still. After replacing the movie, run both `npm run build` and `npm run build:tv`.
 

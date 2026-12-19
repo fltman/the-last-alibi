@@ -1,0 +1,17 @@
+{
+  "layers": [
+    {
+      "filename": "Meridian.imagestacklayer"
+    },
+    {
+      "filename": "Wings.imagestacklayer"
+    },
+    {
+      "filename": "Skyline.imagestacklayer"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}
