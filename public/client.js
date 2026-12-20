@@ -1,4 +1,4 @@
-import {cast,rooms,names,categories,brief,leads,evidenceCard,evidenceSummary,cardGrid,cardGuide,openWall,followups,questions,interviewIndex,sourceName,playModes} from './data.js'
+import {cast,rooms,names,categories,brief,leads,evidenceCard,evidenceSummary,cardGrid,cardGuide,openWall,followups,questions,interviewIndex,sourceName,playModes,newerVersion} from './data.js'
 import {startScene} from './scene.js'
 import {music,cue,toggle,isOn,silence,readCharge} from './sound.js'
 
@@ -49,6 +49,11 @@ function show(id,heading,sub,content,cls='',lock=false){
  panel.scrollTop=0
 }
 function dismiss(){
+ if(mode==='update'){
+  // A browser that refuses to store this shows the sign again next time, but it must still close.
+  try{localStorage.setItem('updateSeen',update.latest.version)}catch{}
+  return modes()
+ }
  if(pass()&&passUsed)return next()
  close()
 }
@@ -193,6 +198,22 @@ function multi(){
  if(offline)return show('multi','Multiplayer','2–6 detectives','<p>Pass this device around. Each detective gets one lead per turn and a private casebook.</p><label>Detectives<select id="size">'+[2,3,4,5,6].map(n=>'<option>'+n+'</option>').join('')+'</select></label>'+button('local','Start pass & play')+'<h2>Across devices</h2><p class="fine">Open Play Multiplayer.command in the game folder, then host a room and share the invite link on your network.</p>'+loss)
  show('multi','Multiplayer','2–6 detectives','<p>Take turns. Search one room privately, interview one suspect for everyone or accuse. The turn passes automatically.</p><label>Detective name<input id="name" maxlength="18" placeholder="Your name" value="'+esc(localStorage.detective||'')+'"></label>'+button('host','Host a room')+'<label>Room code<input id="join" maxlength="5" placeholder="ABCDE" style="text-transform:uppercase" value="'+esc(invite||'')+'"></label>'+button('join','Join room','secondary')+loss)
 }
+// Ask GitHub once per load. Offline, slow or unexpected answers mean no sign, never an error.
+const repo='fltman/the-last-alibi'
+async function versionAt(url){
+ const response=await fetch(url,{signal:AbortSignal.timeout(3000)})
+ return response.ok?response.json():null
+}
+async function checkUpdate(){
+ const [running,latest]=await Promise.all([offline?builtVersion:versionAt('version.json'),versionAt('https://raw.githubusercontent.com/'+repo+'/main/public/version.json')])
+ return newerVersion(latest,running)&&localStorage.updateSeen!==latest.version?{running,latest}:null
+}
+const checking=checkUpdate().catch(()=>null)
+let update
+function updateSign(){
+ const {running,latest}=update,link='https://github.com/'+repo
+ show('update','A new version is available','Hotel Meridian · Update','<p>This game is based on version <strong>'+running.version+'</strong>, released <time>'+running.date+'</time>.</p><p>The latest version is <strong>'+latest.version+'</strong>, released <time>'+latest.date+'</time>. <a href="'+link+'/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Release notes</a></p><h2>How to upgrade</h2><p>Get the latest files from <a href="'+link+'" target="_blank" rel="noopener">GitHub</a> with <strong>git pull</strong> or <strong>Download ZIP</strong>. Run <strong>npm ci</strong> and <strong>npm run build</strong>, then restart the game.</p><p class="fine">Playing on someone else’s server? Let them know, and play on.</p>'+button('close','Continue','primary','autofocus'),'update arrive')
+}
 function modes(arrive){
  const cards=playModes.map(([title,text,...ways])=>{
   const w=ways[offline?1:0],solo=w.do==='close'
@@ -205,7 +226,10 @@ function welcome(){
  if(invite&&invite!==state.code&&!state.code||offline&&location.hash==='#pass')return multi()
  // Wait for the opening (3.8 s) and half a second more. A player who has already acted skips the sign.
  // A slower start gives a negative delay, which setTimeout treats as 0: the sign then fades in at once.
- setTimeout(()=>{if(!panel.open&&!state.code&&state.phase==='play'&&!me.count)modes(true)},matchMedia('(prefers-reduced-motion: reduce)').matches?0:4300-performance.now())
+ setTimeout(async()=>{
+  update=await checking
+  if(!panel.open&&!state.code&&state.phase==='play'&&!me.count)update?updateSign():modes(true)
+ },matchMedia('(prefers-reduced-motion: reduce)').matches?0:4300-performance.now())
 }
 function lineup(){
  return state.players.map((p,i)=>'<div class="person'+(state.phase==='play'&&p.id===state.turn?' current':'')+'"><strong>' +esc(p.name)+(p.id===state.id?' (you)':'')+'</strong><small>'+(!p.online?'Offline':p.failed?'Out':state.phase==='lobby'?i?'Ready':'Host':p.count+' clues')+'</small></div>').join('')

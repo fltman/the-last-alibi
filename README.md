@@ -68,6 +68,12 @@ On the host Mac, double-click **Play Multiplayer.command**. Keep the Terminal wi
 
 The first correct accusation wins. Refresh the same tab within one minute to reconnect. The server holds rooms in memory until everyone leaves or the host shuts down the server. Casebook marks are private to each browser tab. Use a trusted network. No public game service is included.
 
+## Releasing a new version
+
+Raise the version and date in `public/version.json`, add the same version and date with a few lines at the top of `CHANGELOG.md`, then push to `main`. `npm test` checks that the two match.
+
+On each load the start page asks GitHub once for the `public/version.json` on `main`. If that version is higher than its own, a sign shows both versions, the release notes and how to upgrade. Each browser shows it once per version. Offline, or without an answer within three seconds, the game opens as usual.
+
 ## Source and audio
 
 Run `npm test` for case generation, networking and turn tests. Run `npm run build` after source or asset changes to recreate the portable edition. The network edition serves the files in public directly.

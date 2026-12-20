@@ -82,6 +82,11 @@ export function cardGrid(card,button){
   }).join('')+'</section>').join('')
 }
 export const cardGuide='A solid × comes from evidence. Tap it to see why. A ? flags a connection. Tap to pencil in × or ✓, then tap again to clear.'
+// Both files look like {"version":"1.0.0","date":"2026-12-19"}. The strict format also makes them safe to show.
+export function newerVersion(latest,running){
+  const valid=v=>/^\d+\.\d+\.\d+$/.test(v?.version)&&/^\d{4}-\d\d-\d\d$/.test(v?.date)
+  return valid(latest)&&valid(running)&&latest.version.localeCompare(running.version,undefined,{numeric:true})>0
+}
 export const playModes=[
  ['Solo','One detective against the clock. Search the rooms, question the suspects and name the killer before the midnight train.',{do:'close',label:'Play solo'},{do:'close',label:'Play solo'}],
  ['Pass & play','Two to six detectives share one device and pass it between turns. Each casebook stays private.',{fine:'Opens the standalone edition on this device. A large download.',do:'standalone',label:'Pass & play'},{do:'multi',label:'Pass & play'}],

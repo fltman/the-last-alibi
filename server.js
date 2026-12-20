@@ -27,8 +27,8 @@ async function generatePortrait(msg){
   }catch{}
   return {error:'Could not develop this portrait. Try again or join without it.'}
 }
-const files=['tv.html','tv.js','phone.html','phone.js','vendor/qrcode.mjs','index.html','style.css','client.js','scene.js','detectives.js','data.js','sound.js','art/title.png','art/city.png','art/city.mp4','art/cast.png','art/weapons.png','art/rooms.png','icon.svg']
-const types={mp4:'video/mp4',mjs:'text/javascript',mp3:'audio/mpeg',m4a:'audio/mp4',html:'text/html',css:'text/css',js:'text/javascript',png:'image/png',svg:'image/svg+xml'}
+const files=['tv.html','tv.js','phone.html','phone.js','vendor/qrcode.mjs','index.html','style.css','client.js','scene.js','detectives.js','data.js','sound.js','art/title.png','art/city.png','art/city.mp4','art/cast.png','art/weapons.png','art/rooms.png','icon.svg','version.json']
+const types={mp4:'video/mp4',mjs:'text/javascript',mp3:'audio/mpeg',m4a:'audio/mp4',html:'text/html',css:'text/css',js:'text/javascript',png:'image/png',svg:'image/svg+xml',json:'application/json'}
 export const server=http.createServer(async(req,res)=>{
   let file=req.url.split('?')[0].slice(1)||'index.html'
   const three=['three.module.js','three.core.js'].includes(file)

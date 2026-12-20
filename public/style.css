@@ -245,6 +245,8 @@ dialog.modes{width:min(940px,95vw);padding-block:22px}.modes h1{margin-bottom:6p
 .modes .note{display:flex;flex-direction:column;margin-top:12px;padding:13px 16px}.modes h2{margin-top:0}.modes h2+p{flex:1}
 .modes .note p{font-size:16px}.modes .note .primary,.modes .note .secondary{margin-top:12px;min-height:42px;padding:10px}
 a.secondary{text-decoration:none}
+/* The sign about a new version. */
+.update p a{color:var(--gold)}.update time{white-space:nowrap}
 @media(max-width:700px){.modes .choices{grid-template-columns:1fr}}
 .arrive,.arrive::backdrop{animation:signIn 1s backwards}
 @keyframes signIn{from{opacity:0}}
