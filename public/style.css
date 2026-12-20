@@ -5,7 +5,7 @@ button,input,select{font:inherit;color:inherit}
 button{border:none;background:none;cursor:pointer;padding:0;transition:color .18s,background-color .18s,transform .18s,border-color .18s}
 button:disabled{opacity:.48;cursor:default}
 button:not(:disabled):hover{color:#fff3cb;border-color:var(--gold)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #fff2cc;outline-offset:3px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #fff2cc;outline-offset:3px}
 i{display:inline-flex;font-style:normal}
 svg{width:1em;height:1em}
 #stage,#sky,#fade,#rain,#rooms{position:fixed;inset:0;pointer-events:none}
@@ -239,7 +239,18 @@ body:has(.opening)>:not(.opening,#sky,dialog,script){animation:enterHotel 3.8s b
 @keyframes opening{0%,74%{opacity:1}100%{opacity:0;visibility:hidden}}
 @keyframes titleReveal{0%{opacity:0;transform:scale(.94)}23%{opacity:1}100%{transform:scale(1.025)}}
 @keyframes enterHotel{0%,74%{opacity:0}100%{}}
+/* The ways-to-play sign fades in half a second after the opening, at the same pace. */
+.modes .choices{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+dialog.modes{width:min(940px,95vw);padding-block:22px}.modes h1{margin-bottom:6px}
+.modes .note{display:flex;flex-direction:column;margin-top:12px;padding:13px 16px}.modes h2{margin-top:0}.modes h2+p{flex:1}
+.modes .note p{font-size:16px}.modes .note .primary,.modes .note .secondary{margin-top:12px;min-height:42px;padding:10px}
+a.secondary{text-decoration:none}
+/* The sign about a new version. */
+.update p a{color:var(--gold)}.update time{white-space:nowrap}
+@media(max-width:700px){.modes .choices{grid-template-columns:1fr}}
+.arrive,.arrive::backdrop{animation:signIn 1s backwards}
+@keyframes signIn{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){
- .opening,.opening img,body:has(.opening)>:not(.opening,#sky,dialog,script){animation:none}
+ .opening,.opening img,body:has(.opening)>:not(.opening,#sky,dialog,script),.arrive,.arrive::backdrop{animation:none}
  .opening{display:none}
 }

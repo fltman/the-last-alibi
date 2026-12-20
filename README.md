@@ -50,7 +50,7 @@ Om en telefon tappar kontakten, öppna samma flik igen i samma webbläsare. Efte
 
 ## Play
 
-Open **The Last Alibi.html** in a recent browser with WebGL 2. This self-contained edition includes all artwork, audio and game logic. It opens a solo case. Choose **Multiplayer → Start pass & play** to share a device. Reloading this edition starts a fresh game.
+Open **The Last Alibi.html** in a recent browser with WebGL 2. This self-contained edition includes all artwork, audio and game logic. It opens a solo case behind a sign that lists the ways to play. Choose **Multiplayer → Start pass & play** to share a device. Reloading this edition starts a fresh game. After `npm run build` the server also offers it through **Pass & play** on the start page.
 
 Click the title or question mark for the narrated briefing. Select rooms and portraits for leads. Drag to orbit, scroll to zoom, and use the reset arrow to return to the hotel overview. Sound starts with your first interaction.
 
@@ -67,6 +67,12 @@ On the host Mac, double-click **Play Multiplayer.command**. Keep the Terminal wi
 3. Start once everyone has joined. Each detective gets one search, interview or accusation per turn. The next turn starts automatically. Interviews are shared. Room evidence and handwritten notes stay private.
 
 The first correct accusation wins. Refresh the same tab within one minute to reconnect. The server holds rooms in memory until everyone leaves or the host shuts down the server. Casebook marks are private to each browser tab. Use a trusted network. No public game service is included.
+
+## Releasing a new version
+
+Raise the version and date in `public/version.json`, add the same version and date with a few lines at the top of `CHANGELOG.md`, then push to `main`. `npm test` checks that the two match.
+
+On each load the start page asks GitHub once for the `public/version.json` on `main`. If that version is higher than its own, a sign shows both versions, the release notes and how to upgrade. Each browser shows it once per version. Offline, or without an answer within three seconds, the game opens as usual.
 
 ## Source and audio
 

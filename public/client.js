@@ -1,8 +1,8 @@
-import {cast,rooms,names,categories,brief,leads,evidenceCard,evidenceSummary,cardGrid,cardGuide,openWall,followups,questions,interviewIndex,sourceName} from './data.js'
+import {cast,rooms,names,categories,brief,leads,evidenceCard,evidenceSummary,cardGrid,cardGuide,openWall,followups,questions,interviewIndex,sourceName,playModes,newerVersion} from './data.js'
 import {startScene} from './scene.js'
 import {music,cue,toggle,isOn,silence,readCharge} from './sound.js'
 
-const $=q=>document.querySelector(q), panel=$('#panel'),offline=location.protocol==='file:'
+const $=q=>document.querySelector(q), panel=$('#panel'),offline=typeof localGame==='object'
 const paths={
  people:'M15 20v-1a6 6 0 0 0-12 0v1M9 10a3.6 3.6 0 1 0 0-7.2A3.6 3.6 0 0 0 9 10M15 4a3.4 3.4 0 0 1 0 6.5M17 13a5 5 0 0 1 4 5v2',
  clock:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 5v7l4 2',
@@ -49,6 +49,11 @@ function show(id,heading,sub,content,cls='',lock=false){
  panel.scrollTop=0
 }
 function dismiss(){
+ if(mode==='update'){
+  // A browser that refuses to store this shows the sign again next time, but it must still close.
+  try{localStorage.setItem('updateSeen',update.latest.version)}catch{}
+  return modes()
+ }
  if(pass()&&passUsed)return next()
  close()
 }
@@ -140,7 +145,7 @@ function connect(){
   if(msg.state){
    const first=!state
    load(msg.state)
-   if(first&&invite&&invite!==state.code&&!state.code)multi()
+   if(first)welcome()
   }
  }
  ws.onclose=e=>{
@@ -193,6 +198,39 @@ function multi(){
  if(offline)return show('multi','Multiplayer','2–6 detectives','<p>Pass this device around. Each detective gets one lead per turn and a private casebook.</p><label>Detectives<select id="size">'+[2,3,4,5,6].map(n=>'<option>'+n+'</option>').join('')+'</select></label>'+button('local','Start pass & play')+'<h2>Across devices</h2><p class="fine">Open Play Multiplayer.command in the game folder, then host a room and share the invite link on your network.</p>'+loss)
  show('multi','Multiplayer','2–6 detectives','<p>Take turns. Search one room privately, interview one suspect for everyone or accuse. The turn passes automatically.</p><label>Detective name<input id="name" maxlength="18" placeholder="Your name" value="'+esc(localStorage.detective||'')+'"></label>'+button('host','Host a room')+'<label>Room code<input id="join" maxlength="5" placeholder="ABCDE" style="text-transform:uppercase" value="'+esc(invite||'')+'"></label>'+button('join','Join room','secondary')+loss)
 }
+// Ask GitHub once per load. Offline, slow or unexpected answers mean no sign, never an error.
+const repo='fltman/the-last-alibi'
+async function versionAt(url){
+ const response=await fetch(url,{signal:AbortSignal.timeout(3000)})
+ return response.ok?response.json():null
+}
+async function checkUpdate(){
+ const [running,latest]=await Promise.all([offline?builtVersion:versionAt('version.json'),versionAt('https://raw.githubusercontent.com/'+repo+'/main/public/version.json')])
+ return newerVersion(latest,running)&&localStorage.updateSeen!==latest.version?{running,latest}:null
+}
+const checking=checkUpdate().catch(()=>null)
+let update
+function updateSign(){
+ const {running,latest}=update,link='https://github.com/'+repo
+ show('update','A new version is available','Hotel Meridian · Update','<p>This game is based on version <strong>'+running.version+'</strong>, released <time>'+running.date+'</time>.</p><p>The latest version is <strong>'+latest.version+'</strong>, released <time>'+latest.date+'</time>. <a href="'+link+'/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Release notes</a></p><h2>How to upgrade</h2><p>Get the latest files from <a href="'+link+'" target="_blank" rel="noopener">GitHub</a> with <strong>git pull</strong> or <strong>Download ZIP</strong>. Run <strong>npm ci</strong> and <strong>npm run build</strong>, then restart the game.</p><p class="fine">Playing on someone else’s server? Let them know, and play on.</p>'+button('close','Continue','primary','autofocus'),'update arrive')
+}
+function modes(arrive){
+ const cards=playModes.map(([title,text,...ways])=>{
+  const w=ways[offline?1:0],solo=w.do==='close'
+  return '<section class="note"><h2>'+title+'</h2><p>'+text+'</p>'+(w.fine?'<p class="fine">'+w.fine+'</p>':'')+(w.do?button(w.do,w.label,solo?'primary':'secondary',solo?'autofocus':''):w.href?'<a class="secondary" href="'+w.href+'">'+w.label+'</a>':'')+'</section>'
+ }).join('')
+ show('modes','Choose your investigation','Hotel Meridian · Ways to play','<div class="choices">'+cards+'</div>','wide modes'+(arrive?' arrive':''))
+ $('#panel [autofocus]')?.focus()
+}
+function welcome(){
+ if(invite&&invite!==state.code&&!state.code||offline&&location.hash==='#pass')return multi()
+ // Wait for the opening (3.8 s) and half a second more. A player who has already acted skips the sign.
+ // A slower start gives a negative delay, which setTimeout treats as 0: the sign then fades in at once.
+ setTimeout(async()=>{
+  update=await checking
+  if(!panel.open&&!state.code&&state.phase==='play'&&!me.count)update?updateSign():modes(true)
+ },matchMedia('(prefers-reduced-motion: reduce)').matches?0:4300-performance.now())
+}
 function lineup(){
  return state.players.map((p,i)=>'<div class="person'+(state.phase==='play'&&p.id===state.turn?' current':'')+'"><strong>' +esc(p.name)+(p.id===state.id?' (you)':'')+'</strong><small>'+(!p.online?'Offline':p.failed?'Out':state.phase==='lobby'?i?'Ready':'Host':p.count+' clues')+'</small></div>').join('')
 }
@@ -215,7 +253,7 @@ function next(){
 }
 function help(){
  cue('intro',true)
- show('help','The midnight train','Case briefing · 1938','<p>'+brief+'</p><h2>How to play</h2><p>Search each room and interview the six suspects by selecting their portraits. Revisit each room for a second lead. At midnight you can still review the evidence and accuse.</p><p>All recorded evidence is reliable. Cross off impossible answers in your casebook. A condition works in one direction. Linked reports stand or fall together. Conflicting reports cannot both be true.</p><p>Take one action per turn. Interviews appear on every evidence wall. Room clues and notes stay private. One wrong accusation takes you out. In multiplayer, the first correct accusation wins.</p><p class="fine">Drag to orbit · Scroll to zoom · Esc to close</p>'+button('close','Return to hotel')+(!state.code?button('restart','New solo case','secondary'):''))
+ show('help','The midnight train','Case briefing · 1938','<p>'+brief+'</p><h2>How to play</h2><p>Search each room and interview the six suspects by selecting their portraits. Revisit each room for a second lead. At midnight you can still review the evidence and accuse.</p><p>All recorded evidence is reliable. Cross off impossible answers in your casebook. A condition works in one direction. Linked reports stand or fall together. Conflicting reports cannot both be true.</p><p>Take one action per turn. Interviews appear on every evidence wall. Room clues and notes stay private. One wrong accusation takes you out. In multiplayer, the first correct accusation wins.</p><p class="fine">Drag to orbit · Scroll to zoom · Esc to close</p>'+button('close','Return to hotel')+(!state.code?'<div class="row">'+button('restart','New solo case','secondary')+button('modes','Ways to play','secondary')+'</div>':''))
 }
 document.addEventListener('pointerdown',()=>music())
 document.addEventListener('click',async e=>{
@@ -261,6 +299,15 @@ document.addEventListener('click',async e=>{
  case 'next':next();break
  case 'take':close();document.body.classList.remove('passing');load(table.view());break
  case 'help':help();break
+ case 'modes':silence();modes();break
+ case 'standalone':{
+   const url='The%20Last%20Alibi.html#pass',head=await fetch(url,{method:'HEAD'}).catch(()=>null)
+   if(!head?.ok)return notice('The standalone edition is not on this server. Run npm run build first.')
+   const net=navigator.connection?.type,mb=Math.round(head.headers.get('Content-Length')/1e6)
+   if(net==='cellular'||!['wifi','ethernet'].includes(net)&&matchMedia('(pointer:coarse)').matches)
+     return show('download','Large download','Pass & play','<p>The standalone edition is '+(mb?mb+' MB':'a large file')+'. On mobile data, connect to Wi-Fi first.</p><a class="primary" href="'+url+'">Continue</a>'+button('modes','Back','secondary'))
+   location.href=url;break
+ }
  case 'close':dismiss();break
  case 'restart':case 'leave':silence();show('leave','Close this case?','Confirm','<p>Your current progress will be lost.</p>'+button('solo','Open new solo case')+button('close','Cancel','secondary'));break
  case 'solo':invite='';if(!offline)history.replaceState(null,'',location.pathname);submit('solo',{number:state.number+1});break
@@ -279,5 +326,5 @@ document.addEventListener('click',async e=>{
  case 'again':case 'start':submit(action);break
  }
 })
-if(offline)submit('solo')
+if(offline){submit('solo');welcome()}
 else connect()

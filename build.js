@@ -14,6 +14,7 @@ ${source('public/data.js')}
 const localGame=(()=>{${source('game.js')}\nreturn {localTable}})()
 ${source('public/detectives.js')}
 ${source('public/scene.js')}
+const builtVersion=${read('public/version.json')}
 const audioFiles=${JSON.stringify(tracks)}
 const localAudio=path=>new Audio(audioFiles[path])
 ${source('public/sound.js').replaceAll('new Audio(','localAudio(')}

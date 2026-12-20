@@ -1,7 +1,9 @@
 import http from 'node:http'
 import {createParty} from './party.js'
 import {pathToFileURL} from 'node:url'
-import {readFile} from 'node:fs/promises'
+import {readFile,stat} from 'node:fs/promises'
+import {createReadStream} from 'node:fs'
+import {pipeline} from 'node:stream'
 import {networkInterfaces} from 'node:os'
 import {randomInt} from 'node:crypto'
 import {WebSocketServer} from 'ws'
@@ -25,8 +27,8 @@ async function generatePortrait(msg){
   }catch{}
   return {error:'Could not develop this portrait. Try again or join without it.'}
 }
-const files=['tv.html','tv.js','phone.html','phone.js','vendor/qrcode.mjs','index.html','style.css','client.js','scene.js','detectives.js','data.js','sound.js','art/title.png','art/city.png','art/city.mp4','art/cast.png','art/weapons.png','art/rooms.png','icon.svg']
-const types={mp4:'video/mp4',mjs:'text/javascript',mp3:'audio/mpeg',m4a:'audio/mp4',html:'text/html',css:'text/css',js:'text/javascript',png:'image/png',svg:'image/svg+xml'}
+const files=['tv.html','tv.js','phone.html','phone.js','vendor/qrcode.mjs','index.html','style.css','client.js','scene.js','detectives.js','data.js','sound.js','art/title.png','art/city.png','art/city.mp4','art/cast.png','art/weapons.png','art/rooms.png','icon.svg','version.json']
+const types={mp4:'video/mp4',mjs:'text/javascript',mp3:'audio/mpeg',m4a:'audio/mp4',html:'text/html',css:'text/css',js:'text/javascript',png:'image/png',svg:'image/svg+xml',json:'application/json'}
 export const server=http.createServer(async(req,res)=>{
   let file=req.url.split('?')[0].slice(1)||'index.html'
   const three=['three.module.js','three.core.js'].includes(file)
@@ -62,6 +64,12 @@ export const server=http.createServer(async(req,res)=>{
       }else if(file!=='screen')return res.writeHead(405).end()
       const snapshot=table.screen()
       return res.end(JSON.stringify({...snapshot,invite:address?'http://'+address+':'+req.socket.localPort+'/phone.html?join='+snapshot.code:null}))
+    }
+    if(file==='The%20Last%20Alibi.html'){
+      if(!['GET','HEAD'].includes(req.method))return res.writeHead(405).end()
+      const standalone=new URL('./The Last Alibi.html',import.meta.url),{size}=await stat(standalone)
+      res.writeHead(200,{'Content-Type':'text/html','Content-Length':size,'Cache-Control':'public, max-age=3600'})
+      return req.method==='HEAD'?res.end():pipeline(createReadStream(standalone),res,e=>{if(e&&!['ERR_STREAM_PREMATURE_CLOSE','ECONNRESET','EPIPE'].includes(e.code))console.error('The Last Alibi.html',e.code||e.message)})
     }
     if(!three&&!files.includes(file)&&!/^audio[/](theme|lounge|bell|door|paper|intro|voice[0-5]|reply[0-5][0-2]|charge(?:1[0-8]|[0-9]))[.](mp3|m4a)$/.test(file)) throw Error()
     const content=await readFile(new URL((three?'./node_modules/three/build/':'./public/')+file,import.meta.url))
