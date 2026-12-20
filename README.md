@@ -50,7 +50,7 @@ Om en telefon tappar kontakten, öppna samma flik igen i samma webbläsare. Efte
 
 ## Play
 
-Open **The Last Alibi.html** in a recent browser with WebGL 2. This self-contained edition includes all artwork, audio and game logic. It opens a solo case. Choose **Multiplayer → Start pass & play** to share a device. Reloading this edition starts a fresh game.
+Open **The Last Alibi.html** in a recent browser with WebGL 2. This self-contained edition includes all artwork, audio and game logic. It opens a solo case behind a sign that lists the ways to play. Choose **Multiplayer → Start pass & play** to share a device. Reloading this edition starts a fresh game. After `npm run build` the server also offers it through **Pass & play** on the start page.
 
 Click the title or question mark for the narrated briefing. Select rooms and portraits for leads. Drag to orbit, scroll to zoom, and use the reset arrow to return to the hotel overview. Sound starts with your first interaction.
 

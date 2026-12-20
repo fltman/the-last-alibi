@@ -1,7 +1,9 @@
 import http from 'node:http'
 import {createParty} from './party.js'
 import {pathToFileURL} from 'node:url'
-import {readFile} from 'node:fs/promises'
+import {readFile,stat} from 'node:fs/promises'
+import {createReadStream} from 'node:fs'
+import {pipeline} from 'node:stream'
 import {networkInterfaces} from 'node:os'
 import {randomInt} from 'node:crypto'
 import {WebSocketServer} from 'ws'
@@ -62,6 +64,12 @@ export const server=http.createServer(async(req,res)=>{
       }else if(file!=='screen')return res.writeHead(405).end()
       const snapshot=table.screen()
       return res.end(JSON.stringify({...snapshot,invite:address?'http://'+address+':'+req.socket.localPort+'/phone.html?join='+snapshot.code:null}))
+    }
+    if(file==='The%20Last%20Alibi.html'){
+      if(!['GET','HEAD'].includes(req.method))return res.writeHead(405).end()
+      const standalone=new URL('./The Last Alibi.html',import.meta.url),{size}=await stat(standalone)
+      res.writeHead(200,{'Content-Type':'text/html','Content-Length':size,'Cache-Control':'public, max-age=3600'})
+      return req.method==='HEAD'?res.end():pipeline(createReadStream(standalone),res,e=>{if(e&&!['ERR_STREAM_PREMATURE_CLOSE','ECONNRESET','EPIPE'].includes(e.code))console.error('The Last Alibi.html',e.code||e.message)})
     }
     if(!three&&!files.includes(file)&&!/^audio[/](theme|lounge|bell|door|paper|intro|voice[0-5]|reply[0-5][0-2]|charge(?:1[0-8]|[0-9]))[.](mp3|m4a)$/.test(file)) throw Error()
     const content=await readFile(new URL((three?'./node_modules/three/build/':'./public/')+file,import.meta.url))

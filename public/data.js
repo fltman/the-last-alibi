@@ -82,6 +82,12 @@ export function cardGrid(card,button){
   }).join('')+'</section>').join('')
 }
 export const cardGuide='A solid × comes from evidence. Tap it to see why. A ? flags a connection. Tap to pencil in × or ✓, then tap again to clear.'
+export const playModes=[
+ ['Solo','One detective against the clock. Search the rooms, question the suspects and name the killer before the midnight train.',{do:'close',label:'Play solo'},{do:'close',label:'Play solo'}],
+ ['Pass & play','Two to six detectives share one device and pass it between turns. Each casebook stays private.',{fine:'Opens the standalone edition on this device. A large download.',do:'standalone',label:'Pass & play'},{do:'multi',label:'Pass & play'}],
+ ['Room with a code','Every detective plays on their own phone or computer. One hosts a room and shares the five-character code. The others join with it.',{do:'multi',label:'Host or join a room'},{fine:'Needs the game server. Open Play Multiplayer.command in the game folder, then host a room.'}],
+ ['TV table','The big screen shows the hotel, whose turn it is and every interview, read aloud for the room. Detectives join with the QR code and keep their notes private on their phones.',{fine:'Open it on the screen everyone can see. By default it only opens on the computer that runs the game.',href:'tv.html',label:'Open TV view'},{fine:'Needs the game server. Double-click Play on TV.command in the game folder and show that window on the TV.'}]
+]
 
 export function threadEnds(clue){
   if(clue.options)return clue.options.map(([k,i])=>k*6+i)
